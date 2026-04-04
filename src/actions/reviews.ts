@@ -7,12 +7,16 @@ import { revalidatePath } from 'next/cache'
 
 export async function addReview(productId: string, rating: number, comment: string) {
   const session = await getServerSession(authOptions)
-  if (!session?.user?.id) return { error: "Vui lòng đăng nhập" }
+  
+  // Ép kiểu để lấy ID an toàn
+  const userId = (session?.user as any)?.id
+
+  if (!userId) return { error: "Vui lòng đăng nhập" }
 
   // Kiểm tra user đã mua sản phẩm này chưa
   const hasPurchased = await prisma.order.findFirst({
     where: {
-      userId: session.user.id,
+      userId: userId, // Sử dụng biến userId
       status: "DELIVERED",
       items: { some: { productId } }
     }
@@ -23,7 +27,7 @@ export async function addReview(productId: string, rating: number, comment: stri
   try {
     await prisma.review.create({
       data: {
-        userId: session.user.id,
+        userId: userId, // Sử dụng biến userId
         productId,
         rating,
         comment,
@@ -32,6 +36,6 @@ export async function addReview(productId: string, rating: number, comment: stri
     revalidatePath(`/products/[slug]`, 'page')
     return { success: true }
   } catch (error) {
-    return { error: "Bạn đã đánh giá sản phẩm này rồi" } // Bắt lỗi Unique constraint
+    return { error: "Bạn đã đánh giá sản phẩm này rồi" }
   }
 }
