@@ -7,11 +7,15 @@ import { useState } from "react"
 export default function NewProductPage() {
   const [images, setImages] = useState<string[]>([])
 
+  const formAction = async (formData: FormData) => {
+    await createProduct(formData)
+  }
+
   return (
     <div className="p-6 max-w-2xl bg-white rounded shadow mt-6">
       <h1 className="text-2xl font-bold mb-6">Thêm Sản phẩm mới</h1>
       
-      <form action={createProduct} className="flex flex-col gap-4">
+      <form action={formAction} className="flex flex-col gap-4">
         <div>
           <label className="block font-medium mb-1">Tên sản phẩm</label>
           <input name="name" type="text" required className="w-full border p-2 rounded" />

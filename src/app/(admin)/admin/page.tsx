@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma"
 import DashboardChart from "@/components/admin/DashboardChart"
-
+export const dynamic = 'force-dynamic'
 export default async function AdminDashboard() {
   // 1. Lấy dữ liệu thống kê (Sửa totalAmount thành total)
   const [orderCount, productCount, userCount, totalRevenueResult] = await Promise.all([

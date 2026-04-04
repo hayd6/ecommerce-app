@@ -21,7 +21,7 @@ export default function AddToCartButton({ product, disabled }: AddToCartButtonPr
       name: product.name,
       price: product.price,
       image: product.image
-    })
+    } as any)
     alert("Đã thêm vào giỏ hàng!")
   }
 
